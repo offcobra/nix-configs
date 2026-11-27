@@ -98,8 +98,6 @@ in
     ./tools.nix
     # fzf
     ./fzf.nix
-    # df - file manager
-    ./lf.nix
     # tmux
     ./tmux.nix
     # NixVim
@@ -170,9 +168,6 @@ fi
         # Kubectl krew plugin installer
         set -q KREW_ROOT; and set -gx PATH $PATH $KREW_ROOT/.krew/bin; or set -gx PATH $PATH $HOME/.krew/bin
       '';
-    };
-    lf = {
-      enable = true;
     };
   };
 }

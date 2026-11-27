@@ -55,7 +55,7 @@ in
       #./emacs.nix
       # Brave Config
       ./brave.nix
-      # LibreWolf (flatpak) prefs
+      # LibreWolf (native, home-manager)
       ./librewolf.nix
       #./qutebrowser.nix
       # Freetube Config

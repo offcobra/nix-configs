@@ -20,7 +20,6 @@
       "com.rtosta.zapzap"
       "org.signal.Signal"
       "app.zen_browser.zen"
-      "io.gitlab.librewolf-community"
       "com.discordapp.Discord"
       "me.proton.Mail"
       "com.protonvpn.www"

@@ -220,7 +220,6 @@ in
       hl.bind("SUPER + P",          hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
       hl.bind("SUPER + SHIFT + P",  hl.dsp.exec_cmd("websearch.py"))
       hl.bind("SUPER + F",          hl.dsp.exec_cmd("thunar"))
-      hl.bind("ALT + F",            hl.dsp.exec_cmd("footclient -e lf"))
       hl.bind("SUPER + S",          hl.dsp.exec_cmd("alacritty -e btm"))
 
       -- Move focus

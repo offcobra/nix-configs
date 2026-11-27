@@ -20,6 +20,7 @@
       "com.rtosta.zapzap"
       "org.signal.Signal"
       "app.zen_browser.zen"
+      "io.gitlab.librewolf-community"
       "com.discordapp.Discord"
       "me.proton.Mail"
       "com.protonvpn.www"
@@ -27,8 +28,9 @@
       # Localsend
       #"org.localsend.localsend_app"
       "org.gimp.GIMP"
-      "com.bitwig.BitwigStudio"
     ];
+    # Theme for all flatpaks (nix-store GTK themes aren't visible in the sandbox)
+    overrides.global.Environment.GTK_THEME = "Adwaita:dark";
     uninstallUnmanaged = true;
     update.onActivation = true;
   };

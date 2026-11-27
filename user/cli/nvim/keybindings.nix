@@ -127,7 +127,7 @@ in
      # ToggleTerm Keys
      {
        mode = "n";
-       action = "<cmd>ToggleTerm size=28 direction=horizontal name=term-vertical<CR>";
+       action = "<cmd>lua ProjectTerm(1, \"horizontal\", 15)<CR>";
        key = "<leader>tv";
        options = {
          silent = true;
@@ -135,7 +135,7 @@ in
      }
      {
        mode = "n";
-       action = "<cmd>ToggleTerm size=${term_size} direction=vertical name=term-horizontal<CR>";
+       action = "<cmd>lua ProjectTerm(2, \"vertical\", ${term_size})<CR>";
        key = "<leader>th";
        options = {
          silent = true;
@@ -143,7 +143,7 @@ in
      }
      {
        mode = "n";
-       action = "<cmd>ToggleTerm direction=float name=term-float<CR>";
+       action = "<cmd>lua ProjectTerm(3, \"float\")<CR>";
        key = "<leader>tf";
        options = {
          silent = true;
@@ -151,7 +151,7 @@ in
      }
      {
        mode = "n";
-       action = "<cmd>ToggleTerm direction=tab name=term-tab<CR>";
+       action = "<cmd>lua ProjectTerm(4, \"tab\")<CR>";
        key = "<leader>tt";
        options = {
          silent = true;

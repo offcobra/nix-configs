@@ -33,7 +33,6 @@ user
 │  ├── alacritty.nix
 │  ├── apps.nix
 │  ├── brave.nix
-│  ├── dunst.nix
 │  ├── emacs.nix
 │  ├── freetube.nix
 │  ├── imv.nix
@@ -58,14 +57,7 @@ user
 ├── wallpapers
 ├── wayland             # Hyprland (wayland) Ecosystem
 │  ├── foot.nix
-│  ├── fuzzel.nix
-│  ├── hypridle.nix
-│  ├── hyprland.nix
-│  ├── hyprlock.nix
-│  ├── hyprpaper.nix
-│  ├── pyprland.nix
-│  ├── waybar.nix
-│  └── wlogout
+│  └── hyprland.nix
 ├── wsl.nix
 └── x11                 # Qtile (X11) Environment
    ├── nitrogen.nix

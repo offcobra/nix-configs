@@ -15,7 +15,7 @@ let
     # Define ENV Variables
     env_type = os.environ.get("XDG_SESSION_TYPE")
     if env_type == "wayland":
-        DMENU = "fuzzel --dmenu"
+        DMENU = "noctalia dmenu"
         TERM = "footclient"
     else:
         DMENU = "rofi --dmenu"
@@ -72,8 +72,8 @@ let
         return parser.parse_args()
 
 
-    def run_fuzzel(elem, cmd=DMENU):
-        """ Function to run fuzzel... """
+    def run_dmenu(elem, cmd=DMENU):
+        """ Function to run dmenu... """
         output = subprocess.check_output(
           f"echo '{elem}' | {cmd}", shell=True
           ).decode("utf-8").replace("\n", "")
@@ -81,7 +81,7 @@ let
 
 
     def run_cmd(command, list=False):
-        """ Function to run fuzzel... """
+        """ Function to run dmenu... """
         output = subprocess.check_output(command, shell=True).decode("utf-8")
         if not list:
             return output.replace("\n", "")
@@ -112,7 +112,7 @@ let
                 distros[vm] = DISTROS[short]
 
         if name == "choice":
-            choice = run_fuzzel("\n".join(distros.values()))
+            choice = run_dmenu("\n".join(distros.values()))
             vm_name = [k for k, v in distros.items() if v.startswith(choice)][0]
         else:
             vm_name = name
@@ -153,7 +153,7 @@ let
                 available_distros[k] = v
 
         if name == "choice":
-            choice = run_fuzzel("\n".join(available_distros.values()))
+            choice = run_dmenu("\n".join(available_distros.values()))
             try:
                 pod_name = [k for k, v in DISTROS.items() if v == choice][0]
             except IndexError:

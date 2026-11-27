@@ -44,7 +44,6 @@ Their Configs are either in `*.nix` files or installed in `apps.nix`.
 
 
 ### Notification Deamon
-- Dunst (notifications)
 
 
 ### PDF viewer
@@ -71,5 +70,4 @@ Their Configs are either in `*.nix` files or installed in `apps.nix`.
 ### Various Tools
 - gparted
 - pavucontrol
-- networkmanagerapplet
 - bluez / blueberry

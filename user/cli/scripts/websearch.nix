@@ -8,9 +8,9 @@ let
 
     # Define ENV Variables
     env_type = os.environ['XDG_SESSION_TYPE']
-    BROWSER = "qutebrowser"
+    BROWSER = "flatpak run io.gitlab.librewolf-community"
     if env_type == "wayland":
-        DMENU = "fuzzel --dmenu"
+        DMENU = "noctalia dmenu"
     else:
         DMENU = "rofi --dmenu"
 
@@ -64,8 +64,8 @@ let
     }
 
 
-    def run_fuzzel(elem, cmd=DMENU):
-        """ Function to run fuzzel... """
+    def run_dmenu(elem, cmd=DMENU):
+        """ Function to run dmenu... """
         output = subprocess.check_output(
           f"echo '{elem}' | {cmd}", shell=True
           ).decode("utf-8").replace("\n", "")
@@ -75,10 +75,10 @@ let
     def main():
         """ Main Function """
         search = "\n".join(WEBSEARCH.keys())
-        engine = run_fuzzel(search)
-        query = run_fuzzel(engine)
+        engine = run_dmenu(search)
+        query = run_dmenu(engine)
         search_query = f"{WEBSEARCH[engine]}{query}"
-        subprocess.run([BROWSER, search_query], check=True)
+        subprocess.run([*BROWSER.split(), search_query], check=True)
 
 
     if __name__ == '__main__':

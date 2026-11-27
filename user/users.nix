@@ -4,9 +4,6 @@
   wally = home-manager.lib.homeManagerConfiguration {
     inherit pkgs;
     modules = [
-      # Hyprland flake
-      inputs.hyprland.homeManagerModules.default
-
       # Wally Home configurations
       ./home.nix
     ];

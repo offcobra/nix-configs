@@ -7,14 +7,14 @@
 
       echo "### === --->>> Killing all Window Manager Apps..."
 
-      apps=(waybar dunst hyprpaper emacs nm-applet hypridle zapzap signal watch_battery)
+      apps=(noctalia emacs zapzap signal watch_battery)
       session=Hyprland
 
       notify-send -t 2000 "Session-Manager" "Killing $session & Apps..."
 
-      for app in apps
+      for app in "''${apps[@]}"
       do
-        echo "$app -> $(pgrep app)"
+        echo "$app -> $(pgrep $app)"
         kill -9 $(pgrep $app) &
       done
 

@@ -12,7 +12,7 @@ let
 
   # Office Apps
   office = with pkgs; [
-    libreoffice-fresh
+    libreoffice-stable
     thunderbird-bin
     #birdtray
 
@@ -24,9 +24,6 @@ let
 
   # Utils
   utils = with pkgs; [
-    # Bars
-    eww
-
     obsidian  # Note taking
     #webcord   # Wayland Discord
 
@@ -54,12 +51,12 @@ in
     [ # Include other modules
       # Terminals
       ./terminals
-      # Dunst Config
-      #./dunst.nix
       # Emacs Config
       #./emacs.nix
       # Brave Config
       ./brave.nix
+      # LibreWolf (flatpak) prefs
+      ./librewolf.nix
       #./qutebrowser.nix
       # Freetube Config
       ./freetube.nix
@@ -75,9 +72,6 @@ in
 
   # List of secondary Applications
   home.packages = with pkgs; [
-    # Network Manager
-    networkmanagerapplet
-
     # Image viewer
     loupe
 

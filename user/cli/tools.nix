@@ -56,7 +56,6 @@
     pciutils
     bottom
     macchina
-    clipman
 
     # cli tools
     jq

@@ -6,13 +6,8 @@ Short Documentation for my Hyprland Configs.
 ## Used Programms:
 - Hyprland EcoSystem
     - hyprland      (WindowManager)
-    - hyprlock      (Looking Utility)
-    - hyprpaper     (Wallpaper Utility)
-    - hypridle      (Idle Listen Utility)
-    - hyprshot      (screenshot Utilits)
-- waybar                (Bar)
-- pyprland (disabled)
-- wlogout               (Session utility)
-- fuzzel                (Rofi Wayland Alternative)
+    - hyprpicker    (Color picker)
+- noctalia              (Shell: bar, launcher/dmenu, notifications, lock, idle,
+                         wallpaper, screenshots, clipboard, OSD, session menu)
 - foot                  (Wayland Terminal)
 - wl-clipboard          (Wayland Copy utility)

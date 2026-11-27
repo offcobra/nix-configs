@@ -71,9 +71,9 @@ This Repository should serve as a starting / inspiration point for people intres
 
 - *VFIO* Ready! Boot/Grub example of a GPU Passthrough [boot / grub](system/workstation/boot.nix)
 
-- [websearch](user/cli/scripts/websearch.nix) => Rofi / Fuzzel script for quick Websearch
+- [websearch](user/cli/scripts/websearch.nix) => Rofi / Noctalia dmenu script for quick Websearch
 
-- [virt-run](user/cli/scripts/virt_run.nix) => Rofi / Fuzzel script to quick attach to VM's or distrobox Containers
+- [virt-run](user/cli/scripts/virt_run.nix) => Rofi / Noctalia dmenu script to quick attach to VM's or distrobox Containers
 
 
 ## TODO's:

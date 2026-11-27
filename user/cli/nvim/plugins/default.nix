@@ -25,6 +25,61 @@
     ./git.nix
   ];
 
+  # ToggleTerm helper used by the <leader>t* keymaps.
+  # - Directory: git root of the current buffer's file (or oil dir), falling
+  #   back to the file's dir, then nvim's cwd. Doesn't rely on nvim's cwd,
+  #   which stays at wherever nvim was launched from (e.g. ~).
+  #   Reused terminals get a `cd` when the target dir changed since last open.
+  # - Layout: toggleterm splits an already-open terminal window when opening
+  #   another split terminal (vertical ends up crammed inside the horizontal
+  #   one). Force the "new" path instead: botright split / botright vsplit.
+  programs.nixvim.extraConfigLua = ''
+    local function project_term_dir()
+      local buf = vim.api.nvim_get_current_buf()
+      local name = vim.api.nvim_buf_get_name(buf)
+      local path
+      if vim.bo[buf].filetype == "oil" then
+        local ok, oil = pcall(require, "oil")
+        if ok then path = oil.get_current_dir(buf) end
+      elseif vim.bo[buf].buftype == "" and name ~= "" then
+        path = vim.fs.dirname(name)
+      end
+      if not path or vim.fn.isdirectory(path) == 0 then
+        return vim.fn.getcwd()
+      end
+      local git = vim.fs.find(".git", { upward = true, path = path })[1]
+      return vim.fs.normalize(git and vim.fs.dirname(git) or path)
+    end
+
+    function _G.ProjectTerm(id, direction, size)
+      local terms = require("toggleterm.terminal")
+      local ui = require("toggleterm.ui")
+      local dir = project_term_dir()
+      local term = terms.get_or_create_term(id, dir, direction, "term-" .. direction)
+
+      if term:is_open() then
+        term:close()
+        return
+      end
+
+      local find = ui.find_open_windows
+      if direction == "horizontal" or direction == "vertical" then
+        ui.find_open_windows = function() return false, {} end
+      end
+      local ok, err = pcall(term.open, term, size, direction)
+      ui.find_open_windows = find
+      if not ok then
+        vim.notify(tostring(err), vim.log.levels.ERROR)
+        return
+      end
+
+      if term._project_dir and term._project_dir ~= dir then
+        term:send({ "cd " .. vim.fn.shellescape(dir), "clear" })
+      end
+      term._project_dir = dir
+    end
+  '';
+
   # Plugins
   programs.nixvim.plugins = {
 
@@ -131,8 +186,14 @@
       enable = true;
       settings = {
         hide_numbers = true;
-        autochdir = true;
         shell = "bash";
+        # Directory handling is done by ProjectTerm() below (see extraConfigLua).
+        autochdir = false;
+        # Match the float term to the shaded split terms
+        # (catppuccin macchiato base #24273a shaded by -30%).
+        highlights = {
+          NormalFloat.guibg = "#191b28";
+        };
       };
     };
 

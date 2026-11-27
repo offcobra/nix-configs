@@ -10,29 +10,14 @@ let startup = pkgs.pkgs.writeShellScriptBin "hypr-startup" /*bash*/ ''
     #echo "Starting Emacs..."
     #emacs --daemon &
 
-    echo "Starting NM-Applet..."
-    nm-applet &
-
     echo "Starting Shell..."
     noctalia &
-
-    echo "Starting HyprIdle..."
-    hypridle &
-
-    echo "Clipboard Manager..."
-    wl-paste -t text --watch clipman store --no-persist &
 
     echo "Starting Foot Server..."
     foot --server &
 
-    #echo "Starting Pyprland for plugins..."
-    #pypr &
-
     if [[ ${systemSettings.hostname} == "workstation" ]]
     then
-      echo "Starting Waybar..."
-      #waybar &
-
       echo "Starting Signal & WhatsApp..."
       flatpak run org.signal.Signal --start-in-tray &
       flatpak run com.rtosta.zapzap --start-hidden &
@@ -66,34 +51,16 @@ in
 {
   imports =
     [ # Include other modules
-      # HyprPaper
-      #./hyprpaper.nix
-      # Waybar
-      #./waybar
-      #./ashell.nix
       # Terminals
       ./foot.nix
-      # Launcher
-      ./fuzzel.nix
-      # Hyprlock
-      #./hyprlock.nix
-      # Hypridle
-      #./hypridle.nix
-      # Hyprshell
-      #./hyprshell.nix
-      # Wlogout
-      #./wlogout
-      # Pyprland
-      #./pyprland.nix
     ];
 
   home.packages = with pkgs; [
-    # Screenshot tools
-    hyprshot
+    # Shell (bar, launcher, notifications, lock, idle, wallpaper, screenshots, clipboard)
+    noctalia
+    # Color picker
     hyprpicker
     wl-clipboard
-    noctalia
-    #pyprland
     udis86
   ];
 
@@ -118,8 +85,8 @@ in
 
       config = {
         general = {
-          gaps_in = 5;
-          gaps_out = 5;
+          gaps_in = 2;
+          gaps_out = 3;
           layout = "master";
           border_size = 1;
           col = {
@@ -208,7 +175,7 @@ in
       hl.bind("ALT + return",   hl.dsp.exec_cmd("ghostty"))
 
       -- Clipboard manager
-      hl.bind("CTRL + P", hl.dsp.exec_cmd("clipman pick -t STDOUT | fuzzel --dmenu | wl-copy"))
+      hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 
       -- Ollama AI Chat
       hl.bind("SUPER + O", hl.dsp.exec_cmd("footclient -a ollama --title Ollama -e ollama run gemma3:latest"))
@@ -226,9 +193,28 @@ in
       hl.bind("SUPER + SHIFT + Q",  hl.dsp.exec_cmd("kill-wm.sh"))
       hl.bind("SUPER + SHIFT + F",  hl.dsp.window.float({ action = "toggle" }))
       hl.bind("SUPER + CTRL + F",   hl.dsp.window.fullscreen())
-      hl.bind("SUPER + CTRL + L",   hl.dsp.exec_cmd("hyprlock"))
+      hl.bind("SUPER + CTRL + L",   hl.dsp.exec_cmd("noctalia msg session lock"))
       hl.bind("SUPER + SHIFT + B",  hl.dsp.exec_cmd("noctalia msg bar-toggle"))
       hl.bind("ALT + TAB",          hl.dsp.exec_cmd("noctalia msg window-switcher hold all"))
+
+      -- Matrix layout: windows in an evenly sized grid (cols = ceil(sqrt(n))).
+      -- Lua layouts are addressed as "lua:<name>".
+      hl.layout.register("grid", {
+        recalculate = function(ctx)
+          local cols = math.ceil(math.sqrt(#ctx.targets))
+          for _, t in ipairs(ctx.targets) do
+            t:place(ctx:grid_cell(t.index, cols))
+          end
+        end,
+      })
+
+      -- Toggle the active workspace between master stack and matrix
+      hl.bind("SUPER + space", function()
+        local ws = hl.get_active_workspace()
+        if not ws then return end
+        local next = ws.tiled_layout == "lua:grid" and "master" or "lua:grid"
+        hl.workspace_rule({ workspace = ws.name, layout = next })
+      end)
 
       -- Quick shortcuts
       hl.bind("SUPER + P",          hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
@@ -267,19 +253,16 @@ in
       hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
       -- Sound controls
-      hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("amixer sset Master 5%+"))
-      hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("amixer sset Master 5%-"))
-      hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("amixer sset Master 0"))
+      hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"))
+      hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"))
+      hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("noctalia msg volume-mute"))
 
       -- Misc
       hl.bind("XF86NotificationCenter", hl.dsp.exec_cmd("show-info.sh"))
 
       -- Brightness controls
-      hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("light -U 5"))
-      hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("light -A 5"))
-
-      -- Pyprland scratchpad
-      hl.bind("F12", hl.dsp.exec_cmd("pypr toggle system_monitor"))
+      hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"))
+      hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("noctalia msg brightness-up"))
 
       ------------------------------------------------------------------
       -- SUBMAPS / Keychords
@@ -319,7 +302,7 @@ in
         hl.bind("B", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center bluetooth"))
         hl.bind("O", hl.dsp.exec_cmd("libreoffice"))
         hl.bind("Y", hl.dsp.exec_cmd("freetube"))
-        hl.bind("W", hl.dsp.exec_cmd("waypaper"))
+        hl.bind("W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
         hl.bind("escape", hl.dsp.submap("reset"))
       end)
       hl.bind("SUPER + G", hl.dsp.submap("programms"))
@@ -390,9 +373,9 @@ in
       -- Screenshots
       hl.define_submap("screenshot", "reset", function()
         hl.bind("P", hl.dsp.exec_cmd("hyprpicker | wl-copy"))
-        hl.bind("W", hl.dsp.exec_cmd("hyprshot -m window"))
-        hl.bind("M", hl.dsp.exec_cmd("hyprshot -m output"))
-        hl.bind("R", hl.dsp.exec_cmd("hyprshot -m region"))
+        hl.bind("W", hl.dsp.exec_cmd("noctalia msg screenshot-window"))
+        hl.bind("M", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+        hl.bind("R", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
         hl.bind("escape", hl.dsp.submap("reset"))
       end)
       hl.bind("PRINT", hl.dsp.submap("screenshot"))
@@ -414,6 +397,7 @@ in
       hl.window_rule({ name = "cs2", match = { class = "^cs2$" }, immediate = true, idle_inhibit = "fullscreen" })
       -- Fake fullscreen: Thorium thinks it's fullscreen, window stays tiled
       hl.window_rule({ name = "thorium-fakefs", match = { class = "^thorium-browser$" }, fullscreen_state = "0 2" })
+      hl.window_rule({ name = "librewolf-fakefs", match = { class = "^librewolf$" }, fullscreen_state = "0 2" })
 
       -- Workspace rules
       hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1", default = true })

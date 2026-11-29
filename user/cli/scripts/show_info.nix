@@ -1,20 +1,57 @@
 { pkgs, ... }:
 
+let
+  icons = import ./noctalia_icons.nix { inherit pkgs; };
+in
 {
   home.packages = [
-    # ShellScript to show current Battery & Time Info
+    # Show current time + battery as one Noctalia-styled toast
+    # (bound to XF86NotificationCenter in hyprland.nix)
     (pkgs.writeShellScriptBin "show-info.sh" /*bash*/ ''
-      #         
+      set -uo pipefail
 
-      date1=$(date +%d.%m.%Y)
-      time=$(date +%H:%M:%S)
-      bat=$(acpi | cut -d ","  -f 2 | xargs)
-      bat1=$(acpi | cut -d ","  -f 3 | xargs)
+      ICONS=${icons}
+      BAT_DIR=/sys/class/power_supply/BAT0
+      ID_FILE="''${XDG_RUNTIME_DIR:-/tmp}/show-info.id"
 
-      #notify-send -t 2500 "$date" "$bat"
-      notify-send -t 2000 "  ---    $time  󱑂 " "  ----    $date1"
-      sleep 1
-      notify-send -t 2000 "  ---    Battery: $bat   " "  ----    $bat1"
+      TITLE="$(date +%H:%M) · $(date '+%A, %d %b')"
+
+      if [[ -r $BAT_DIR/capacity ]]; then
+          BAT=$(cat "$BAT_DIR/capacity")
+          STATUS=$(cat "$BAT_DIR/status")
+          # "01:10:00" from acpi -> "1h 10m"
+          T=$(${pkgs.acpi}/bin/acpi -b | grep -oE '[0-9]{2}:[0-9]{2}:[0-9]{2}' | head -1)
+          if [[ -n $T ]]; then
+              H=$((10#''${T:0:2})); M=$((10#''${T:3:2}))
+              if (( H > 0 )); then T="''${H}h ''${M}m"; else T="''${M}m"; fi
+          fi
+
+          case $STATUS in
+              Charging)
+                  ICON=$ICONS/battery-charging.svg
+                  BODY="Battery ''${BAT}% · charging''${T:+, full in $T}" ;;
+              Full|"Not charging")
+                  ICON=$ICONS/plug.svg
+                  BODY="Battery ''${BAT}% · plugged in" ;;
+              *)
+                  if   (( BAT <= 10 )); then ICON=$ICONS/battery-critical.svg
+                  elif (( BAT <= 20 )); then ICON=$ICONS/battery-low.svg
+                  elif (( BAT <= 25 )); then ICON=$ICONS/battery-1.svg
+                  elif (( BAT <= 50 )); then ICON=$ICONS/battery-2.svg
+                  elif (( BAT <= 75 )); then ICON=$ICONS/battery-3.svg
+                  else                       ICON=$ICONS/battery-4.svg
+                  fi
+                  BODY="Battery ''${BAT}%''${T:+ · about $T left}" ;;
+          esac
+      else
+          ICON=$ICONS/clock.svg
+          BODY=$(date +%d.%m.%Y)
+      fi
+
+      # Replace the previous toast on repeated presses instead of stacking
+      OLD=$(cat "$ID_FILE" 2>/dev/null || echo 0)
+      ${pkgs.libnotify}/bin/notify-send -a "System" -u low -t 4000 -i "$ICON" \
+          -r "$OLD" -p "$TITLE" "$BODY" > "$ID_FILE"
     '')
 
     # Shell Scripts

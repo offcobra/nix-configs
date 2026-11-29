@@ -12,4 +12,5 @@ pkgs: with pkgs;
     exfat
     exfatprogs
     efibootmgr
+    home-manager
   ]

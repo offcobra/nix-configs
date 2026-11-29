@@ -17,6 +17,9 @@
     # Show Time / Battery Info
     ./show_info.nix
 
+    # Battery notifications (autostarted on thinkpad by hyprland.nix)
+    ./watch_battery.nix
+
     # Toggle process
     ./toggle_proc.nix
 

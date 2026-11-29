@@ -1,6 +1,13 @@
-{ pkgs, userSettings, ... }:
+{ pkgs, lib, userSettings, systemSettings, ... }:
 
 let
+  # Dev tools are only installed for:
+  #   - ppuscasu (WSL work environment)
+  #   - wally on the workstation host
+  enableDevTools =
+    userSettings.username == "ppuscasu"
+    || (userSettings.username == "wally" && systemSettings.hostname == "workstation");
+
   dev-aliases = {
     # Alacritty Config keybinding for wsl
     term-conf="vim /mnt/c/Users/${userSettings.username}/AppData/Roaming/Alacritty/alacritty.toml";
@@ -15,7 +22,7 @@ let
     start-ai="sudo systemctl start ollama";
   };
 in
-{
+lib.mkIf enableDevTools {
   # List of secondary Applications
   home.packages = with pkgs; [
     # SNMP

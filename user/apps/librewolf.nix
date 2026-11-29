@@ -1,11 +1,30 @@
-{ ... }:
+{ lib, ... }:
 
+let
+  # Same extension set as brave.nix, pulled from addons.mozilla.org.
+  # Format: "<addon guid>" = "<AMO slug>";
+  extensions = {
+    "uBlock0@raymondhill.net"                    = "ublock-origin";
+    "{d7742d87-e61d-4b78-b8a1-b469842139fa}"     = "vimium-ff";
+    "addon@darkreader.org"                       = "darkreader";
+    "vpn@proton.ch"                              = "proton-vpn-firefox-extension";
+    "78272b6fa58f4a1abaac99321d503a20@proton.me" = "proton-pass";
+  };
+in
 {
   # Native LibreWolf managed by home-manager. Prefs go into the declared
   # profile's user.js (~/.librewolf/default/user.js), which is re-applied on
   # every startup and overrides anything stored in prefs.js.
   programs.librewolf = {
     enable = true;
+
+    # Force-install extensions via enterprise policy (auto-updated from AMO,
+    # can't be removed from the browser UI).
+    policies.ExtensionSettings = lib.mapAttrs (_: slug: {
+      installation_mode = "force_installed";
+      install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
+    }) extensions;
+
     profiles.default = {
       id = 0;
       isDefault = true;

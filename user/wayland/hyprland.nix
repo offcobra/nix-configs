@@ -118,6 +118,9 @@ in
 
         decoration = {
           rounding = 10;
+          # Focused window fully opaque, unfocused windows see-through
+          active_opacity = 1.0;
+          inactive_opacity = 0.9;
           blur = {
             enabled = blur;
           };

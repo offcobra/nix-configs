@@ -100,6 +100,8 @@ in
     ./fzf.nix
     # tmux
     ./tmux.nix
+    # herdr
+    ./herdr.nix
     # NixVim
     ./nvim
     # zoxide configs

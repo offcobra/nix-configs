@@ -31,6 +31,8 @@
       imports = [
         # Provides the `flake.modules.<class>.<name>` option
         flake-parts.flakeModules.modules
+        # Declares `flake.homeConfigurations` so several files can add to it
+        inputs.home-manager.flakeModules.home-manager
         # Auto-import every module (paths containing `/_` are skipped)
         (inputs.import-tree ./modules)
       ];

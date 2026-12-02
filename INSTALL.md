@@ -11,8 +11,8 @@ This short Documentation should list the needed steps for a proper installation 
 ## Starting Point:
 
 - Install
-    - NixOs
-    - Home-manager (some other Distro)
+    - NixOs (system + home-manager in one go)
+    - Home-manager on some other Distro / WSL (standalone)
 - Post Install
 
 
@@ -33,35 +33,48 @@ cd /etc/nixos
 sudo nixos-rebuild switch
 ```
 
+### New machine?
 
-### Home-Manager (some other Distro)
+- Create `modules/hosts/<host>/` (copy an existing host), copy
+  `/etc/nixos/hardware-configuration.nix` to
+  `modules/hosts/<host>/_hardware-configuration.nix` and `git add` it.
+  See [modules/hosts/README.md](modules/hosts/README.md).
 
-- To install the Home-Manager as a stand-alone Module, execute the following code.
+### Install
+
+- Clone the repository and switch to the host's configuration. Home-manager is
+  part of the NixOS configuration, no separate step needed.
 
 ```bash
-sudo nix-channel --add https://github.com/nix-community/home-manager/archive/master.tar.gz home-manager
-sudo nix-channel --update
-sudo nix-shell '<home-manager>' -A install
-```
-
-- Now clone the repository and run the install commands
-
-```bash
+git clone <this repo> ~/.config/nixos
 cd ~/.config/nixos
-sudo nixos-rebuild --flake . switch
-home-manager --flake . switch
+sudo nixos-rebuild switch --flake .#<host>     # workstation, thinkpad, minipc, mediatv, studiopc
 ```
 
 - Reboot your system...
 
 
-## Post Install
+## Home-Manager (some other Distro / WSL)
 
-- After a successfull install & reboot, the following commands can be used to update / install NixOs & Home-Manager Modules.
+- Install Nix with flakes enabled, clone the repo and activate the standalone
+  configuration (`ppuscasu` is the WSL user):
 
 ```bash
-os_rebuild    # -> For updateing & rebuild NixOs configs
-hm_rebuild    # -> For rebuilding Home-Manager configs
+git clone <this repo> ~/.config/nixos
+cd ~/.config/nixos
+nix run home-manager/master -- switch --flake .#ppuscasu
+```
+
+
+## Post Install
+
+- After a successfull install & reboot, the following commands can be used to update / rebuild.
+
+```bash
+os-rebuild    # -> nh os switch: update & rebuild NixOS (incl. home-manager)
+update        # -> os-rebuild + cleanup (on WSL: apt upgrade + home-manager)
+hm-rebuild    # -> nh home switch: standalone home-manager only (WSL / fallback)
+nix-clean     # -> remove old generations
 ```
 
 ---

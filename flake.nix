@@ -3,6 +3,8 @@
   description = "OffTheWall's System Definitions";
 
   inputs = {
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager/master";
     #nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -19,65 +21,18 @@
     hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
-  outputs = { nixpkgs, home-manager, nix-colors, nixvim, nix-flatpak, hermes-agent, ... }@inputs:
-    let
-      lib = nixpkgs.lib;
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
-
-      # ---- SYSTEM SETTINGS ---- #
-      systemSettings = {
-        system = "x86_64-linux"; # system arch
-        hostname = "workstation"; # hostname
-        timezone = "Europe/Berlin"; # select timezone
-        locale = "en_US.UTF-8"; # select locale
-        #kernel = "linuxPackages_zen"; # desired Kernel
-        kernel = "linuxPackages_latest"; # desired Kernel
-      };
-      # ----- USER SETTINGS ----- #
-      userSettings = rec {
-        username = "wally"; # username
-        name = "Wally Workstation"; # name/identifier
-        email = "offthewall211@proton.me"; # email (used for certain configurations ex: git)
-        dotfilesDir = "~/.dotfiles"; # absolute path of the local repo
-        theme = "catppuccin-mocha-blue-standard"; # selcted gtk theme
-        cursorTheme = "catppuccin-mocha-dark-cursors"; # selcted cursor-theme
-        colorTheme = "catppuccin-mocha"; # selcted theme from nix-colors
-        iconTheme = "kora"; # selcted icontheme
-        font = "FiraCodeNerdFont"; # selcted font
-        wm = "hyprland"; # Selected window manager or desktop environment; must select one in both ./user/wm/ and ./system/wm/
-      };
-      allowed-unfree-packages = [
-        "claude-code"
-        "openclaw"
-        "boundary"
-        "vault-bin"
-        "terraform"
-        "spotify"
-        "obsidian"
-        "exodus"
+  # Outputs are assembled by flake-parts (dendritic pattern):
+  # every .nix file under ./modules is a flake-parts module and is imported
+  # automatically. Hosts live in ./modules/hosts, users in ./modules/users,
+  # global settings in ./modules/settings.nix. See README.md.
+  outputs = inputs@{ flake-parts, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" ];
+      imports = [
+        # Provides the `flake.modules.<class>.<name>` option
+        flake-parts.flakeModules.modules
+        # Auto-import every module (paths containing `/_` are skipped)
+        (inputs.import-tree ./modules)
       ];
-
-
-    in {
-      nixosConfigurations = import ./system/systems.nix {
-        lib = lib;
-        system = system;
-        nix-flatpak = nix-flatpak;
-        hermes-agent = hermes-agent;
-        inputs = inputs;
-        userSettings = userSettings;
-        systemSettings = systemSettings;
-      };
-      homeConfigurations = import ./user/users.nix {
-        pkgs = pkgs;
-        inputs = inputs;
-        nixvim = nixvim;
-        home-manager = home-manager;
-        nix-colors = nix-colors;
-        userSettings = userSettings;
-        systemSettings = systemSettings;
-        allowed-unfree-packages = allowed-unfree-packages;
     };
-  };
 }

@@ -18,7 +18,6 @@
     };
     nixvim.url = "github:nix-community/nixvim";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
-    hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
   # Outputs are assembled by flake-parts (dendritic pattern):

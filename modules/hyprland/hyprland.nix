@@ -208,6 +208,7 @@
           hl.bind("SUPER + return", hl.dsp.exec_cmd("footclient -e fish"))
           hl.bind("CTRL + return",  hl.dsp.exec_cmd("alacritty"))
           hl.bind("ALT + return",   hl.dsp.exec_cmd("ghostty"))
+          hl.bind("SUPER + SHIFT + return", hl.dsp.exec_cmd("virt-run.py --pods arch"))
 
           -- Clipboard manager
           hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
@@ -216,7 +217,6 @@
           hl.bind("SUPER + O", hl.dsp.exec_cmd("footclient -a ollama --title Ollama -e ollama run gemma3:latest"))
           -- NOTE: this used to also be bound to SUPER + return, which collided with
           -- the terminal above. Kept here on its own; rebind if you want it back.
-          -- hl.bind("SUPER + return", hl.dsp.exec_cmd("virt-run.py --pods arch"))
 
           -- Session menu
           hl.bind("SUPER + Z", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))

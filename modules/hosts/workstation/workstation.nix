@@ -3,11 +3,10 @@
 # - the shared features this host gets are listed below
 # - its own settings live in flake.modules.nixos.workstation (+ the `_`-prefixed
 #   files next to this one, which are plain NixOS modules)
-{ config, mkHost, inputs, ... }:
+{ config, mkHost, ... }:
 {
   flake.nixosConfigurations.workstation = mkHost {
     host = "workstation";
-    extraModules = [ inputs.hermes-agent.nixosModules.default ];
     features = with config.flake.modules.nixos; [
       system-packages
       nix-settings

@@ -11,11 +11,10 @@ Currently 2 Shells installed:
 1. macchina (fastfetch replacement)
 2. starship (prompt PS1)
 3. fzf (fuzzy finder)
-4. tmux (multiplexer)
-5. herdr (terminal workspace / multiplexer)
-6. zoxide (better cd command)
-7. distrobox (containers)
-8. NVim (NixVim => Main Editor)
+4. herdr (terminal workspace / multiplexer)
+5. zoxide (better cd command)
+6. distrobox (containers)
+7. NVim (NixVim => Main Editor)
 
     => Some more [Tools](tools.nix)
 

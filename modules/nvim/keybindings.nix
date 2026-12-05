@@ -283,6 +283,11 @@
          }
 
          # Navigation cammands
+         # Ctrl+h/j/k/l between splits (used to come from tmux-navigator)
+         { mode = "n"; action = "<C-w>h"; key = "<C-h>"; options.desc = "Window left"; }
+         { mode = "n"; action = "<C-w>j"; key = "<C-j>"; options.desc = "Window down"; }
+         { mode = "n"; action = "<C-w>k"; key = "<C-k>"; options.desc = "Window up"; }
+         { mode = "n"; action = "<C-w>l"; key = "<C-l>"; options.desc = "Window right"; }
          {
            mode = "n";
            action = "<cmd>:wincmd h<CR>";

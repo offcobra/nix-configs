@@ -80,7 +80,7 @@ on top of [flake-parts](https://flake.parts):
    │  └── ppuscasu.nix             # WSL, standalone home-manager
    ├── nixos                  # System-only features (fonts, pipewire, sddm, steam, gnome, monitoring, ...)
    ├── hyprland               # Hyprland: system + user side, foot
-   ├── shell                  # bash/fish, starship, tmux, fzf, macchina, ... (feature `shell`)
+   ├── shell                  # bash/fish, starship, herdr, fzf, macchina, ... (feature `shell`)
    ├── nvim                   # NixVim (feature `nvim`)
    ├── scripts                # Helper scripts (feature `scripts`) + `rj` (own feature, WSL user only)
    ├── kubectl                # kubectl, k9s, kubecolor
@@ -135,6 +135,8 @@ home-manager switch --flake ~/.config/nixos#ppuscasu
 - *VFIO* Ready! Boot/Grub example of a GPU Passthrough [boot / grub](modules/hosts/workstation/_boot.nix)
 
 - [websearch](modules/scripts/websearch.nix) => Noctalia dmenu script for quick Websearch
+
+- [toggle-vpn](modules/scripts/toggle_vpn.nix) => Noctalia dmenu script to connect / disconnect Proton VPN (`SUPER+T, N`, needs feature [`protonvpn`](modules/nixos/protonvpn.nix))
 
 - [virt-run](modules/scripts/virt_run.nix) => Noctalia dmenu script to quick attach to VM's or distrobox Containers
 

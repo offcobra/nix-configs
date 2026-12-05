@@ -16,6 +16,7 @@
       virtualization
       hyprland
       ollama
+      protonvpn
       # monitoring # Grafana + VictoriaMetrics + VictoriaLogs
       polkit
       security

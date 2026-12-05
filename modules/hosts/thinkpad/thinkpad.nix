@@ -20,6 +20,7 @@
       virtualization
       # tuigreet
       sddm
+      protonvpn
       flatpak
       pipewire
     ];

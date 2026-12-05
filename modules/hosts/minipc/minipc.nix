@@ -18,6 +18,7 @@
       security
       locales
       sddm
+      protonvpn
       flatpak
       pipewire
     ];

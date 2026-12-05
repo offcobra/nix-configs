@@ -156,9 +156,6 @@
         # Surround
         vim-surround.enable = true;
 
-        # Tmux-Navigator
-        tmux-navigator.enable = true;
-
         # Todo-Comments
         todo-comments.enable = true;
 

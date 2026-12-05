@@ -364,7 +364,7 @@
             hl.bind("U", hl.dsp.exec_cmd("footclient -a update --title Update... -e update"))
             hl.bind("B", hl.dsp.exec_cmd("toggle-cpu.sh"))
             hl.bind("H", hl.dsp.exec_cmd("toggle-bluetooth.sh"))
-            hl.bind("V", hl.dsp.exec_cmd("flatpak run com.protonvpn.www"))
+            hl.bind("N", hl.dsp.exec_cmd("toggle-vpn.py"))   -- Proton VPN toggle (noctalia dmenu)
             hl.bind("S", hl.dsp.exec_cmd("toggle_service"))
             hl.bind("Q", hl.dsp.exec_cmd("toggle_service stop"))
             hl.bind("C", hl.dsp.exec_cmd("screen-chill.sh"))

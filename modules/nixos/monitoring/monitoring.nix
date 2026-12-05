@@ -1,4 +1,4 @@
-# Feature module: enable it on a host by adding `monitoring` to its list in system/systems.nix
+# Feature module: enable it on a host by adding `monitoring` to its `features` list in modules/hosts/<host>/<host>.nix
 {
   flake.modules.nixos.monitoring =
     # Self-contained monitoring stack for this workstation.

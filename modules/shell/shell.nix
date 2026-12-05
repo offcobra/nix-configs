@@ -116,9 +116,6 @@ in
             "ignorespace"
           ];
           bashrcExtra = "
-# Make $HOME default
-cd $HOME
-
 # Set vi mode
 set -o vi
 

@@ -39,11 +39,14 @@ sudo nixos-rebuild switch
   `/etc/nixos/hardware-configuration.nix` to
   `modules/hosts/<host>/_hardware-configuration.nix` and `git add` it.
   See [modules/hosts/README.md](modules/hosts/README.md).
+- The main user is `wally` by default; change `settings.user.username` (and the
+  other defaults) in [modules/settings.nix](modules/settings.nix) if needed.
 
 ### Install
 
 - Clone the repository and switch to the host's configuration. Home-manager is
-  part of the NixOS configuration, no separate step needed.
+  part of the NixOS configuration, no separate step needed. (`git` is not in the
+  base install: get it with `nix-shell -p git`.)
 
 ```bash
 git clone <this repo> ~/.config/nixos
@@ -68,7 +71,7 @@ nix run home-manager/master -- switch --flake .#ppuscasu
 
 ## Post Install
 
-- After a successfull install & reboot, the following commands can be used to update / rebuild.
+- After a successful install & reboot, the following commands can be used to update / rebuild.
 
 ```bash
 os-rebuild    # -> nh os switch: update & rebuild NixOS (incl. home-manager)

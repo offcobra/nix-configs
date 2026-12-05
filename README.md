@@ -20,12 +20,13 @@
 
 ## Description
 
-This Repository should serve as a starting / inspiration point for people intrested in the world of Nix / NixOS...
+This Repository should serve as a starting / inspiration point for people interested in the world of Nix / NixOS...
 
 98% Declarative, last 2% are:
-    - VM's Configs
-    - Container Configs
-    - Browser extensions Keybindings & Configs
+
+- VM's Configs
+- Container Configs
+- Browser extensions Keybindings & Configs
 
 
 ## How this repo is organised
@@ -77,16 +78,16 @@ on top of [flake-parts](https://flake.parts):
    │  ├── wally.nix                # all NixOS hosts (+ standalone fallback)
    │  ├── lisa.nix                 # studiopc
    │  └── ppuscasu.nix             # WSL, standalone home-manager
-   ├── nixos                  # System-only features (fonts, pipewire, sddm, steam, ...)
+   ├── nixos                  # System-only features (fonts, pipewire, sddm, steam, gnome, monitoring, ...)
    ├── hyprland               # Hyprland: system + user side, foot
    ├── shell                  # bash/fish, starship, tmux, fzf, macchina, ... (feature `shell`)
    ├── nvim                   # NixVim (feature `nvim`)
-   ├── scripts                # Helper scripts (feature `scripts`) + `rj`
+   ├── scripts                # Helper scripts (feature `scripts`) + `rj` (own feature, WSL user only)
    ├── kubectl                # kubectl, k9s, kubecolor
    ├── apps                   # GUI apps, browsers, terminals
    ├── theme.nix              # GTK / Qt / cursor theming
    ├── colors.nix             # nix-colors palette
-   └── dev-tools.nix
+   └── dev-tools.nix          # Dev/cloud CLIs (only for ppuscasu and wally@workstation)
 ```
 
 ---
@@ -109,8 +110,10 @@ home-manager switch --flake ~/.config/nixos#ppuscasu
   `flake.modules.nixos.<feature> = { ... }: { ... };` and/or
   `flake.modules.homeManager.<feature> = ...;`, then add it to a host or user.
   (New files must be `git add`-ed before Nix can see them.)
-- **Add a host**: copy a folder in `modules/hosts/`, rename it, put the output of
-  `nixos-generate-config` into `_hardware-configuration.nix`.
+- **Add a host**: copy a folder in `modules/hosts/`, rename the folder and the
+  `<host>.nix` file, replace the old name inside it (`nixosConfigurations.<host>`,
+  `host = "<host>"`, `flake.modules.nixos.<host>`, `networking.hostName`) and put
+  the output of `nixos-generate-config` into `_hardware-configuration.nix`.
 - **Change username, theme, timezone, unfree packages, ...**: `modules/settings.nix`.
 - **Per-host values**: set them in the host module, e.g.
   `settings.user.name = "Wally Thinkpad";`.
@@ -119,11 +122,11 @@ home-manager switch --flake ~/.config/nixos#ppuscasu
 
 ## Features
 
-- Reproduceble definition of Environment, WindowManager & Apps
+- Reproducible definition of Environment, WindowManager & Apps
     - Code once deploy everywhere
     - Declarative Ricing :)
 
-- Hyprland & Ecosystem declarativly in `Nix`
+- Hyprland & Ecosystem declaratively in `Nix`
 
 - Virtualization tools
     - VM's: libvirtd, virt-manager, virt-viewer ...
@@ -138,8 +141,8 @@ home-manager switch --flake ~/.config/nixos#ppuscasu
 
 ## TODO's:
 
-    - Finish Documentation
-    - Build StudioPC
+- Finish Documentation
+- Build StudioPC
 
 
 ---
@@ -156,7 +159,7 @@ home-manager switch --flake ~/.config/nixos#ppuscasu
 
 ---
 
-## Usefull links / docs:
+## Useful links / docs:
 
  - https://github.com/lutris/docs/blob/master/InstallingDrivers.md
  - https://nixos.wiki/wiki/AMD_GPU

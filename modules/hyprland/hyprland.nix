@@ -400,6 +400,9 @@
             hl.bind("W", hl.dsp.exec_cmd("flatpak run com.rtosta.zapzap"))
             hl.bind("S", hl.dsp.exec_cmd("flatpak run org.signal.Signal"))
             hl.bind("T", hl.dsp.exec_cmd("distrobox-enter -n arch  --  /usr/bin/stoat-desktop %U"))
+            -- Show / hide the chat scratchpad (WhatsApp, Signal, Discord open there)
+            hl.bind("C", hl.dsp.workspace.toggle_special("chat"))
+            hl.bind("SHIFT + C", hl.dsp.window.move({ workspace = "special:chat" }))
             hl.bind("escape", hl.dsp.submap("reset"))
           end)
           hl.bind("SUPER + I", hl.dsp.submap("chat"))
@@ -432,6 +435,18 @@
           -- Fake fullscreen: Thorium thinks it's fullscreen, window stays tiled
           hl.window_rule({ name = "thorium-fakefs", match = { class = "^thorium-browser$" }, fullscreen_state = "0 2" })
           hl.window_rule({ name = "librewolf-fakefs", match = { class = "^librewolf$" }, fullscreen_state = "0 2" })
+
+          -- Chat apps (flatpak) open on the `chat` scratchpad and bring it up
+          -- (not `silent`, or a freshly launched app would stay invisible).
+          -- They float as a smaller centered window over the current workspace.
+          -- SUPER+I, C to hide / show it again.
+          hl.window_rule({ name = "chat-apps", match = { class = "^(com\\.rtosta\\.zapzap|org\\.signal\\.Signal|com\\.discordapp\\.Discord)$" }, workspace = "special:chat", float = true, size = "monitor_w*0.55 monitor_h*0.65", center = true })
+
+          -- Proton Pass (flatpak): floating password manager
+          hl.window_rule({ name = "proton-pass", match = { class = "^(me\\.proton\\.Pass|Proton Pass)$" }, float = true, size = "1000 700", center = true })
+
+          -- GParted (runs as root via pkexec on XWayland; binary is gpartedbin)
+          hl.window_rule({ name = "gparted", match = { class = "(?i)^(gparted|gpartedbin)$" }, float = true, size = "1100 700", center = true })
 
           -- Workspace rules
           hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1", default = true })

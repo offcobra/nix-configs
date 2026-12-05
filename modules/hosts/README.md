@@ -29,7 +29,9 @@ Each `<host>.nix` defines two things:
   flake-parts modules, so they stay regular NixOS modules you can regenerate.
 
 `mk-host.nix` adds what every host has in common: nix-flatpak, the
-`settings` options and home-manager with the host's users (default: `wally`).
+`settings` options and home-manager with the host's users (default: `wally`;
+override with `users = { inherit (config.flake.modules.homeManager) wally lisa; };`
+as `studiopc` does).
 The users' home-manager config is built from `modules/users/<user>.nix` and
 receives the host's `settings` (hostname, git name, ...).
 
@@ -56,8 +58,10 @@ Main Playground... => [workstation.nix](workstation/workstation.nix)
 - [Virtualization](../nixos/virtualization.nix) / [boot](workstation/_boot.nix)
     - GPU Passthrough with looking-glass
     - Distrobox with podman Containers
-- [Steam gameing..](../nixos/steam.nix)
+- [Steam gaming..](../nixos/steam.nix)
 - [Ollama](../nixos/ollama.nix)
+- [Monitoring](../nixos/monitoring/monitoring.nix) (Grafana + VictoriaMetrics + VictoriaLogs, currently commented out)
+- Dev tools ([dev-tools.nix](../dev-tools.nix)) and the virtualisation / office apps from [apps.nix](../apps/apps.nix) are only installed here
 
 
 ## Thinkpad
@@ -75,6 +79,7 @@ All purpose Laptop... => [thinkpad.nix](thinkpad/thinkpad.nix)
 
 - [Hyprland](../hyprland/hyprland.nix)
 - [Virtualization](../nixos/virtualization.nix) (Distrobox with Podman)
+- Fingerprint reader (fprintd, elan driver), TLP power management
 
 
 ## MiniPC
@@ -84,7 +89,7 @@ All purpose Laptop... => [thinkpad.nix](thinkpad/thinkpad.nix)
 ##### Features:
 
 - [Hyprland](../hyprland/hyprland.nix)
-- [Steam gameing..](../nixos/steam.nix)
+- [Steam gaming..](../nixos/steam.nix)
 
 
 ## MediaTV
@@ -101,9 +106,11 @@ Old Asus ROG used as MediaTV... => [mediatv.nix](mediatv/mediatv.nix)
 ##### Features:
 
 - [Virtualization](../nixos/virtualization.nix) (Distrobox with Podman)
-- Runs old Nvidia legacy drivers...
+- No desktop / Hyprland (commented out), autologin on the console
+- Runs old Nvidia legacy drivers (`legacy_390`)...
 
-> Currently does not evaluate: it pins Linux 5.15, which nixpkgs has removed.
+> Currently does not evaluate: `_hardware-configuration.nix` pins Linux 5.15
+> (`linuxPackages_5_15`), which nixpkgs has removed.
 
 
 ## StudioPC

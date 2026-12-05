@@ -12,8 +12,10 @@ Currently 2 Shells installed:
 2. starship (prompt PS1)
 3. fzf (fuzzy finder)
 4. tmux (multiplexer)
-5. zoxide (better cd command)
-6. NVim (NixVim => Main Editor)
+5. herdr (terminal workspace / multiplexer)
+6. zoxide (better cd command)
+7. distrobox (containers)
+8. NVim (NixVim => Main Editor)
 
     => Some more [Tools](tools.nix)
 
@@ -28,15 +30,22 @@ Currently 2 Shells installed:
     "....." = "cd ../../../..";
 
     # Utilities
+    n = "nvim";
     df = "dysk";
-    #find = "fd --hidden";
-    find = "fzf --preview='bat --color=always {}' | xargs nvim";
-    grep = "rg --files-with-matches -i";
+    d = "nvim -c Oil";
+    f = "fd --hidden";
+    c = "clear";
+    gr = "rg -i";
+    pf = "fzf --preview='bat --color=always {}' | xargs nvim";
+    pg = "rg --files-with-matches -i";
+    find = "fd --hidden";
+    pfind = "fzf --preview='bat --color=always {}' | xargs nvim";
+    pgrep = "rg --files-with-matches -i";
+    grep = "rg -i";
     du = "dust";
     ps = "procs";
     cat = "bat";
-    cat1 = "/run/current-system/sw/bin/cat";
-    gping ="ping www.google.com";
+    cat1 = "bat --decorations never";
     dcal = "date && cal -3";
     my_pub_ip = "curl icanhazip.com";
     diff = "batdiff";
@@ -44,7 +53,8 @@ Currently 2 Shells installed:
 
     # Media Stuff
     pdf = "zathura";
-    img = "loupe";
+    img = "chafa";
+    images = "loupe";
 
     # Shell reload
     brc = "source ~/.bashrc";
@@ -64,18 +74,38 @@ Currently 2 Shells installed:
     gs = "git status";
     gc = "git checkout";
     dog = "git log --oneline --graph --decorate --all";
-    git_clean = "git remote update origin --prune";
+    git-clean = "git remote update origin --prune";
+
+    # python json parser
+    boom = "python -m json.tool";
 
     # Nixos Rebuild
-    os-rebuild="nh os switch --ask --update";   # system + home-manager
-    hm-rebuild="nh home switch";                # standalone home-manager (WSL / fallback)
-    nix-clean="nh clean ${mod} --keep ${keep}";
-    update="os-rebuild && nix-clean";           # on NixOS
+    os-rebuild = "nh os switch --ask --update";   # system + home-manager
+    hm-rebuild = "nh home switch";                # standalone home-manager (WSL / fallback)
+    nix-clean = "nh clean ${mod} --keep ${keep}"; # wally: all / keep 3, ppuscasu: user / keep 2
 
     # Ollama AI Chat
-    ai="ollama run gemma3:latest";
+    ai = "ollama run gemma3:latest";
+    ai-big = "ollama run llama3.3";
 
+    # Update whole System
+    update = "${update_cmd}";  # wally: os-rebuild && nix-clean
+                               # else:  apt upgrade + nh home switch --update + nix-clean
+
+    # Update Arch mirror
+    umirror = "sudo reflector --country Germany --sort score -f 10 -l 100 --save /etc/pacman.d/mirrorlist";
+
+    # Testing commands...
+    gping = "ping www.google.com";
+    mic = "arecord -vvv -f dat /dev/null";
+
+    # Homelab
+    homelab = "ssh wally@192.168.122.2";
 ```
+
+Extra aliases (WSL helpers, python venv, `start-ai`) come with the `dev-tools`
+feature, see [../dev-tools.nix](../dev-tools.nix); kubectl aliases live in
+[../kubectl](../kubectl).
 
 More definitions & configs in [Shell Stuff](shell.nix) .
 
@@ -84,6 +114,6 @@ also pulls in the `nvim`, `scripts` and `kubectl` features.
 
 ## Helper Functions
 
-This are so usefull helper funtions in `Bash` => [Scripts](../scripts/scripts.nix)
+These are some useful helper functions in `Bash` (e.g. `extract`) => [Scripts](../scripts/scripts.nix)
 
 ---

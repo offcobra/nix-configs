@@ -1,0 +1,27 @@
+{
+  "model": "opus[1m]",
+  "effortLevel": "high",
+  "theme": "dark",
+  "switchModelsOnFlag": false,
+  "permissions": {
+      "deny": [
+          "Read(.env)",
+          "Read(.inventory.json)",
+          "Read(.rancher)",
+          "Read(.kube)",
+          "Read(.aws)",
+          "Read(.sudo_as_admin_successful)",
+          "Read(.vault-token)",
+          "Read(.env.*)",
+          "Read(nexgen_env.sh)",
+          "Read(.rancher-key-token)",
+          "Read(.sops.yaml)",
+          "Read(.vault-root-token)",
+          "Read(terraform.tfvars)",
+          "Read(*credentials.hcl)",
+          "Read(*credentials.hcl.*)",
+          "Read(terraform.tfvars.*)",
+          "Read(./secrets/**)"
+      ]
+  }
+}

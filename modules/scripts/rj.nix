@@ -47,7 +47,7 @@
             VAULT_METHOD="''${RJ_VAULT_METHOD:-${vaultMethod}}"
             VAULT_ROLE="''${RJ_VAULT_ROLE:-}"
             CLIP_TTL="''${RJ_CLIP_TTL:-${toString clipTtl}}"
-            INVENTORY="''${RJ_INVENTORY:-$HOME/.inventory}"
+            INVENTORY="''${RJ_INVENTORY:-$HOME/.inventory.json}"
 
             HOSTS_TSV=""
             AGENT_DIR=""

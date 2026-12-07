@@ -59,6 +59,63 @@
           end
           term._project_dir = dir
         end
+
+        -- Send the visual selection (or, outside visual mode, the current line)
+        -- to a toggleterm terminal. Works from any buffer, including another
+        -- terminal: hit <C-\><C-n> there first so the terminal buffer behaves
+        -- like a normal one, then select.
+        --
+        -- `exec` false leaves the text sitting at the target prompt so it can be
+        -- reviewed before <CR>. Deliberately not the default: toggleterm's own
+        -- :ToggleTermSendVisualSelection appends a carriage return (see
+        -- Terminal:send -> with_cr), so highlighting a stray bit of log output
+        -- runs it as a shell command with no way to take it back.
+        --
+        -- Uses getregion() over the live selection rather than the '< / '> marks,
+        -- and sends the block in one chansend, so multi-line selections stay one
+        -- command and keep their indentation. toggleterm's send_lines_to_terminal
+        -- hardcodes trim_spaces = true and sends line-by-line, which mangles
+        -- anything indentation-sensitive (Python, heredocs, YAML).
+        function _G.SendToTerm(id, exec)
+          local terms = require("toggleterm.terminal")
+          local term = terms.get(id)
+          if not term or not term.job_id then
+            vim.notify(("toggleterm %d is not running"):format(id), vim.log.levels.WARN)
+            return
+          end
+
+          local mode = vim.fn.mode()
+          local lines
+          if mode == "v" or mode == "V" or mode == "\22" then
+            lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = mode })
+            vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "nx", false)
+          else
+            lines = { vim.api.nvim_get_current_line() }
+          end
+
+          local text = vim.trim(table.concat(lines, "\n"))
+          if text == "" then
+            return
+          end
+
+          -- A bare newline in the middle of a chansend is Enter to the shell, so
+          -- an unwrapped multi-line send runs every line but the last, and the
+          -- "review before you run it" guarantee of exec = false evaporates.
+          -- Bracketed paste makes readline buffer the whole block as literal
+          -- text -- newlines and indentation intact -- until a single <CR>.
+          -- Only wrap when there is actually a newline: a target that does not
+          -- enable bracketed paste (a REPL, a TUI) would echo a literal [200~,
+          -- and single-line sends are the common case and need no protection.
+          if text:find("\n") then
+            text = "\27[200~" .. text .. "\27[201~"
+          end
+
+          if not term:is_open() then
+            term:open()
+          end
+          vim.fn.chansend(term.job_id, text .. (exec and "\r" or ""))
+          term:scroll_bottom()
+        end
       '';
 
       # Plugins
@@ -92,7 +149,23 @@
 
         # markdown viewer
         #markview.enable = true;
-        render-markdown.enable = true;
+        render-markdown = {
+          enable = true;
+          settings = {
+            # Default is { "n", "c", "t" }, and the check uses the *global*
+            # mode (vim.fn.mode()), not the markdown window's own mode -- see
+            # core/ui.lua Updater:run(). So any update of the markdown buffer
+            # that lands while nvim is in some other mode (i, v, nt, ...) drops
+            # the window back to raw text and resets conceallevel to 1.
+            # `true` = render in every mode, so the rendered view never depends
+            # on where the cursor happens to be. The plugin's own `obsidian`
+            # preset sets exactly this.
+            render_modes = true;
+            # Still unconceal the line the cursor is on *inside* the markdown
+            # window, so the raw markup is editable where you are typing.
+            anti_conceal.enabled = true;
+          };
+        };
         #markdown-preview.enable = true;
 
         # Build diagramms
@@ -121,6 +194,10 @@
           enable = true;
           settings = {
             legacy_commands = false;
+            # obsidian.nvim ships its own extmark UI that wants conceallevel
+            # 1-2, while render-markdown forces 3 while rendering. Running both
+            # makes them fight over concealment. render-markdown wins here.
+            ui.enable = false;
             completion = {
               min_chars = 2;
               nvim_comp = true;
@@ -196,6 +273,8 @@
         yanky = {
           enable = true;
           enableTelescope = true;
+          # Don't read the system clipboard on every FocusGained (pane switch).
+          settings.system_clipboard.sync_with_ring = false;
         };
 
         # Web-devicons

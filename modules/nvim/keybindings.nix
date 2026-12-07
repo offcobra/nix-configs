@@ -170,6 +170,84 @@
            };
          }
 
+         # Send highlighted text to a terminal. Terminal ids match the
+         # ProjectTerm() calls above: 1 horizontal, 2 vertical, 3 float, 4 tab.
+         # From inside another terminal, press <esc><esc> first, then select.
+         # <leader>s* drops the text at the target prompt for review;
+         # <leader>S* sends it with a carriage return and runs it.
+         {
+           mode = [ "n" "v" ];
+           action = "<cmd>lua SendToTerm(1, false)<CR>";
+           key = "<leader>s1";
+           options = {
+             silent = true;
+             desc = "Send selection to horizontal term";
+           };
+         }
+         {
+           mode = [ "n" "v" ];
+           action = "<cmd>lua SendToTerm(2, false)<CR>";
+           key = "<leader>s2";
+           options = {
+             silent = true;
+             desc = "Send selection to vertical term";
+           };
+         }
+         {
+           mode = [ "n" "v" ];
+           action = "<cmd>lua SendToTerm(3, false)<CR>";
+           key = "<leader>s3";
+           options = {
+             silent = true;
+             desc = "Send selection to float term";
+           };
+         }
+         {
+           mode = [ "n" "v" ];
+           action = "<cmd>lua SendToTerm(4, false)<CR>";
+           key = "<leader>s4";
+           options = {
+             silent = true;
+             desc = "Send selection to tab term";
+           };
+         }
+         {
+           mode = [ "n" "v" ];
+           action = "<cmd>lua SendToTerm(1, true)<CR>";
+           key = "<leader>S1";
+           options = {
+             silent = true;
+             desc = "Send + run selection in horizontal term";
+           };
+         }
+         {
+           mode = [ "n" "v" ];
+           action = "<cmd>lua SendToTerm(2, true)<CR>";
+           key = "<leader>S2";
+           options = {
+             silent = true;
+             desc = "Send + run selection in vertical term";
+           };
+         }
+         {
+           mode = [ "n" "v" ];
+           action = "<cmd>lua SendToTerm(3, true)<CR>";
+           key = "<leader>S3";
+           options = {
+             silent = true;
+             desc = "Send + run selection in float term";
+           };
+         }
+         {
+           mode = [ "n" "v" ];
+           action = "<cmd>lua SendToTerm(4, true)<CR>";
+           key = "<leader>S4";
+           options = {
+             silent = true;
+             desc = "Send + run selection in tab term";
+           };
+         }
+
          # Telescope find stuff
          {
            action = "<cmd>Telescope live_grep hidden=true<CR>";

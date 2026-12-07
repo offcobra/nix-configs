@@ -18,6 +18,16 @@
         #vimAlias = true;
         vimdiffAlias = true;
 
+        # Clipboard: always use wl-clipboard (WSLg/Hyprland) and never fall back
+        # to OSC 52. herdr does not answer OSC 52 *read* queries, so a fallback
+        # makes every clipboard read block ~10s. yanky reads the clipboard on
+        # each FocusGained, which is why this showed up when switching panes.
+        clipboard.providers.wl-copy.enable = true;
+        globals = {
+          clipboard = "wl-copy";
+          termfeatures.osc52 = false;
+        };
+
         # Options
         opts = {
           number = true;

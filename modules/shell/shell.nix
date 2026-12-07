@@ -15,6 +15,7 @@ in
           else "sudo nala update && sudo apt upgrade -y && nh home switch --update && nix-clean";
       keep = if (config.settings.user.username == "wally") then "3" else "2";
       mod = if (config.settings.user.username == "ppuscasu") then "user" else "all";
+      isWally = config.settings.user.username == "wally";
 
       # Shell aliases
       aliases = {
@@ -57,10 +58,10 @@ in
 
         # List dir
         tree = "eza --tree";
-        ll = "eza -la --color=always --group-directories-first --group --icons";
-        la = "eza -a --color=always --group-directories-first --group --icons";
+        ll = "eza -la --color=always --group-directories-first --group --icons=auto";
+        la = "eza -a --color=always --group-directories-first --group --icons=auto";
         lt = "eza -aT --color=always --group-directories-first";
-        ls = "eza --color=always --group-directories-first --icons";
+        ls = "eza --color=always --group-directories-first --icons=auto";
 
         # Git
         g = "git";
@@ -116,6 +117,11 @@ in
             "ignorespace"
           ];
           bashrcExtra = "
+# Land in $HOME only when the shell was started somewhere useless -- WSL
+case \"$PWD\" in
+  /|/mnt/*) cd \"$HOME\" ;;
+esac
+
 # Set vi mode
 set -o vi
 
@@ -129,18 +135,17 @@ fi
 source <(kubectl completion bash)
 complete -o default -F __start_kubectl k
 
-# Adding krew install to Path
-export PATH=\"\${KREW_ROOT:-\$HOME/.krew}/bin:\$PATH\"
+# Unset proxy
+unset http_proxy
+unset HTTP_PROXY
 
-# Start WindowManager
-#start-wm
-
+${if isWally then ''
 # Pretty Shell
 if [ -z $CONTAINER_ID ]
 then
   macchina
 fi
-      ";
+'' else ""}      ";
         };
 
         # Fish configs
@@ -150,7 +155,7 @@ fi
           interactiveShellInit = ''
             set fish_greeting                     # Disable greeting
             fish_vi_key_bindings                  # Set vi mode
-            macchina                              # Minimal fastfetch
+            ${if isWally then "macchina                              # Minimal fastfetch" else ""}
 
             # Kubectl krew plugin installer
             set -q KREW_ROOT; and set -gx PATH $PATH $KREW_ROOT/.krew/bin; or set -gx PATH $PATH $HOME/.krew/bin

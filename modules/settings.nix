@@ -30,9 +30,9 @@ let
       };
 
       user = {
-        username = str "wally" "Main user name.";
-        name = str "Wally Workstation" "Name/identifier (git author name). Hosts override it.";
-        email = str "offthewall211@proton.me" "Email (used for certain configurations ex: git).";
+        username = str "ppuscasu" "Main user name.";
+        name = str "Paul-George Puscasu" "Name/identifier (git author name). Hosts override it.";
+        email = str "paul-george.puscasu@fcbayern.com" "Email (used for certain configurations ex: git).";
         dotfilesDir = str "~/.dotfiles" "Absolute path of the local repo.";
         theme = str "catppuccin-mocha-blue-standard" "GTK theme.";
         cursorTheme = str "catppuccin-mocha-dark-cursors" "Cursor theme.";

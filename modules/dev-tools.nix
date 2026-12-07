@@ -11,6 +11,9 @@
         config.settings.user.username == "ppuscasu"
         || (config.settings.user.username == "wally" && config.settings.system.hostname == "workstation");
 
+      # The everyday Vault; the vsphere flake's lab-down restores it (LAB_COMPANY_VAULT).
+      companyVault = "https://vault.fcbayern.cloud";
+
       dev-aliases = {
         # Alacritty Config keybinding for wsl
         term-conf="vim /mnt/c/Users/${config.settings.user.username}/AppData/Roaming/Alacritty/alacritty.toml";
@@ -72,7 +75,8 @@
 
       # Dev Variables
       home.sessionVariables = {
-         VAULT_ADDR = "https://vault.fcbayern.cloud";
+         VAULT_ADDR = companyVault;
+         LAB_COMPANY_VAULT = companyVault;
          NIXPKGS_ALLOW_UNFREE = "1";
       };
 

@@ -344,7 +344,7 @@
           -- Crypto
           hl.define_submap("crypto", "reset", function()
             hl.bind("C", hl.dsp.exec_cmd("librewolf --target window https://coinmarketcap.com/"))
-            hl.bind("V", hl.dsp.exec_cmd("librewolf --target window https://de.tradingview.com/chart/2eropQd2/?symbol=BINANCE%3ABTCUSDT"))
+            hl.bind("V", hl.dsp.exec_cmd("librewolf --target window https://www.tradingview.com/chart/2eropQd2/"))
             hl.bind("E", hl.dsp.exec_cmd("distrobox-enter -n arch -- exodus"))
             hl.bind("T", hl.dsp.exec_cmd("footclient -e cointop"))
             hl.bind("escape", hl.dsp.submap("reset"))

@@ -343,9 +343,8 @@
 
           -- Crypto
           hl.define_submap("crypto", "reset", function()
-            hl.bind("B", hl.dsp.exec_cmd("distrobox-enter -n arch -- /usr/sbin/binance"))
-            hl.bind("C", hl.dsp.exec_cmd("qutebrowser --target window https://coinmarketcap.com/"))
-            hl.bind("V", hl.dsp.exec_cmd("qutebrowser --target window https://de.tradingview.com/chart/2eropQd2/?symbol=BINANCE%3ABTCUSDT"))
+            hl.bind("C", hl.dsp.exec_cmd("librewolf --target window https://coinmarketcap.com/"))
+            hl.bind("V", hl.dsp.exec_cmd("librewolf --target window https://de.tradingview.com/chart/2eropQd2/?symbol=BINANCE%3ABTCUSDT"))
             hl.bind("E", hl.dsp.exec_cmd("distrobox-enter -n arch -- exodus"))
             hl.bind("T", hl.dsp.exec_cmd("footclient -e cointop"))
             hl.bind("escape", hl.dsp.submap("reset"))
@@ -428,13 +427,17 @@
           -- hl.window_rule({ match = { class = "thorium-browser" }, tile = true })
           -- hl.window_rule({ match = { class = "FreeTube" },        tile = true })
           hl.window_rule({ name = "steam-dialogs", match = { class = "^steam$", title = "^(Friends List|Steam Settings|Screenshot Manager|Special Offers)$" }, float = true, })
-          hl.window_rule({ name = "steam-chats", match = { class = "^steam$", title = "^*$" }, float = true, })
+          -- Steam chat windows: title is the friend's name, but initial title is always about:blank?createflags=...
+          hl.window_rule({ name = "steam-chats", match = { class = "^steam$", initial_title = "^about:blank\\?createflags=" }, float = true, })
           hl.window_rule({ name = "steam-toasts", match = { class = "^steam$", title = "^notificationtoasts_.*$" }, float = true, no_initial_focus = true, })
           hl.window_rule({ name = "proton-games", match = { class = "^steam_app_\\d+$" }, immediate = true, idle_inhibit = "fullscreen", content = "game", })
           hl.window_rule({ name = "cs2", match = { class = "^cs2$" }, immediate = true, idle_inhibit = "fullscreen" })
           -- Fake fullscreen: Thorium thinks it's fullscreen, window stays tiled
           hl.window_rule({ name = "thorium-fakefs", match = { class = "^thorium-browser$" }, fullscreen_state = "0 2" })
           hl.window_rule({ name = "librewolf-fakefs", match = { class = "^librewolf$" }, fullscreen_state = "0 2" })
+
+          -- Zen browser (flatpak): always fully opaque, even when unfocused
+          hl.window_rule({ name = "zen-opaque", match = { class = "^app\\.zen_browser\\.zen$" }, opacity = "1.0 override 1.0 override" })
 
           -- Chat apps (flatpak) open on the `chat` scratchpad and bring it up
           -- (not `silent`, or a freshly launched app would stay invisible).

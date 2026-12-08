@@ -161,9 +161,15 @@
             # on where the cursor happens to be. The plugin's own `obsidian`
             # preset sets exactly this.
             render_modes = true;
-            # Still unconceal the line the cursor is on *inside* the markdown
-            # window, so the raw markup is editable where you are typing.
-            anti_conceal.enabled = true;
+            # Show raw markup on the cursor line in normal/visual for editing,
+            # but keep it rendered while typing in insert mode.
+            anti_conceal = {
+              enabled = true;
+              disabled_modes = [ "i" ];
+            };
+            # Plugin default '' reveals Neovim's own concealed chars (**, [] ...)
+            # on the cursor line in every mode; keep them hidden in insert.
+            win_options.concealcursor.rendered = "i";
           };
         };
         #markdown-preview.enable = true;

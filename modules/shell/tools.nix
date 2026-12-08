@@ -39,9 +39,6 @@
         # for terminal image rendering
         chafa
 
-        # Virt / Container tools
-        #distrobox
-
         # Network
         dig
         nmap
@@ -107,18 +104,6 @@
             batdiff
             batman
             batwatch
-          ];
-        };
-
-        # Newsfeed
-        # TODO add theme + feeds...
-        newsboat = {
-          enable = true;
-          urls = [
-            {
-              tags = [ "Linux" ];
-              url = "https://archlinux.org/feeds/news/";
-            }
           ];
         };
       };

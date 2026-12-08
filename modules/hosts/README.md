@@ -90,6 +90,7 @@ All purpose Laptop... => [thinkpad.nix](thinkpad/thinkpad.nix)
 
 - [Hyprland](../hyprland/hyprland.nix)
 - [Steam gaming..](../nixos/steam.nix)
+- [Brave homepage](../nixos/brave-homepage/README.md) (link cards from FMHY as start / new tab page)
 
 
 ## MediaTV

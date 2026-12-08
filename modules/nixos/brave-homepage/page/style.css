@@ -1,0 +1,83 @@
+/* Colours come from theme.css (base16 palette of settings.user.colorTheme). */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--base00);
+  color: var(--base05);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 6vh 4vw;
+}
+
+.row header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.row h2 { margin: 0 0 1rem; font-size: 1.6rem; font-weight: 600; }
+
+a { color: inherit; }
+.more { color: var(--base0D); text-decoration: none; font-size: 0.95rem; }
+.more:hover { text-decoration: underline; }
+
+.status { color: var(--base04); }
+.status.error { color: var(--base08); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 14px;
+  background: var(--base01);
+  text-decoration: none;
+  outline: 3px solid transparent;
+  transition: transform 120ms ease, outline-color 120ms ease, background 120ms ease;
+}
+
+.card:hover, .card:focus-visible {
+  transform: scale(1.04);
+  background: var(--base02);
+  outline-color: var(--base0D);
+}
+
+.poster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--base02), var(--base00));
+}
+
+.poster .letter { font-size: 3rem; font-weight: 700; color: var(--base0D); }
+.poster .icon { display: none; width: 64px; height: 64px; object-fit: contain; }
+.poster.has-icon .icon { display: block; }
+.poster.has-icon .letter { display: none; }
+
+.badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  color: var(--base0A);
+  font-size: 1.1rem;
+}
+
+.name { font-size: 1.15rem; font-weight: 600; }
+.host { font-size: 0.85rem; color: var(--base04); }
+.description { font-size: 0.85rem; color: var(--base04); line-height: 1.35; }

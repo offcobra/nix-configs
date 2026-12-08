@@ -21,6 +21,7 @@
       protonvpn
       flatpak
       pipewire
+      brave-homepage
     ];
   };
 

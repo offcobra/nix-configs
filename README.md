@@ -78,7 +78,7 @@ on top of [flake-parts](https://flake.parts):
    │  ├── wally.nix                # all NixOS hosts (+ standalone fallback)
    │  ├── lisa.nix                 # studiopc
    │  └── ppuscasu.nix             # WSL, standalone home-manager
-   ├── nixos                  # System-only features (fonts, pipewire, sddm, steam, gnome, monitoring, ...)
+   ├── nixos                  # System-only features (fonts, pipewire, sddm, steam, gnome, monitoring, brave-homepage, ...)
    ├── hyprland               # Hyprland: system + user side, foot
    ├── shell                  # bash/fish, starship, herdr, fzf, macchina, ... (feature `shell`)
    ├── nvim                   # NixVim (feature `nvim`)
@@ -139,6 +139,8 @@ home-manager switch --flake ~/.config/nixos#ppuscasu
 - [toggle-vpn](modules/scripts/toggle_vpn.nix) => Noctalia dmenu script to connect / disconnect Proton VPN (`SUPER+T, N`, needs feature [`protonvpn`](modules/nixos/protonvpn.nix))
 
 - [virt-run](modules/scripts/virt_run.nix) => Noctalia dmenu script to quick attach to VM's or distrobox Containers
+
+- [brave-homepage](modules/nixos/brave-homepage/README.md) => Brave start / new tab page with link cards pulled live from FMHY (minipc)
 
 
 ## TODO's:
